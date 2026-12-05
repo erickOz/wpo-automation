@@ -1,6 +1,6 @@
 # Skills, plugins y librerías propias de WPO — backlog y aprendizajes
 
-> Criterio del propietario (2026-12-04): igual que consumimos código abierto, lo devolvemos. Cada hueco que encontremos se convierte en una skill, un plugin o una librería, pensada primero para uso propio y publicable como código abierto (MIT salvo que haya motivo para otra licencia).
+> Criterio del propietario (2026-12-04): cada hueco se documenta y se construye primero para uso propio. **Se publica como código abierto solo lo pequeño y genérico que no cueste mucho** (una skill, una librería o un plugin sueltos). Los productos propios (hype-panel, social-research, social-media-generator, etc.) no se publican.
 > Fuente de los huecos: `investigacion-skills-wpo-2026-12.md` §5. Aprendizajes prácticos: T-29.1 en `hype-digital_web` (handoff/PROGRESS.md, 2026-12-04).
 
 ## Ya instalado desde terceros (fijado a commit, ver PROVENANCE.txt en cada carpeta de ~/.claude/skills)
