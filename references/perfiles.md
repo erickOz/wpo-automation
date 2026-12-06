@@ -13,7 +13,9 @@ El WPO se aplica según lo que se entrega. Los presupuestos numéricos están en
 
 ## Meta de referencia
 
-La meta del propietario para la home de hy-pedigital.com (T-29, 2026-12-04): bloqueo del hilo principal **≤20 ms en escritorio y ≤300 ms en móvil con CPU 4x**. Es la base del perfil «landing».
+Meta de bloqueo del hilo principal en móvil con CPU 4x para perfiles públicos (landing, e-commerce, blog, corporativo): **≤200 ms**, la franja «buena» de Lighthouse en móvil (0–200 ms verde, 200–600 ms naranja, más de 600 ms rojo). En escritorio, Lighthouse da verde hasta 150 ms; la landing mantiene ≤20 ms. *Actualizada por el propietario el 2026-12-06* (antes ≤300 ms en móvil, T-29 del 2026-12-04).
+- **Se lee en dos partes**, como sugerencia: el código propio (medido sin terceros) y el piso de las etiquetas (página casi vacía con terceros). En hy-pedigital.com el piso de las etiquetas ya superaba los 300 ms, así que ninguna página cumplía aunque su código fuera ligero.
+- **La meta de fondo es INP ≤200 ms con usuarios reales** (Core Web Vitals). El TBT de laboratorio es su indicador anticipado. Fuentes: developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time y web.dev/articles/tbt.
 
 ## Cómo decidir en una línea
 
