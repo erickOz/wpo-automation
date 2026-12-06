@@ -1,7 +1,7 @@
 # Plan: toolkits de WPO, SEO y CRO
 
 > Pedido del propietario (2026-12-06). **Prioridad 1 del ecosistema.** Se empieza en una sesión próxima; todavía no hay trabajo hecho.
-> Contexto: `~/Developer/analisis-ecosistema/PROCESOS.md` (catálogo de procesos, sección «Piezas por construir») y `~/Developer/analisis-ecosistema/DECISION-webmaster-wpo-seo-cro-2026-12.md` (sección «ESTADO DE LA CONVERSACIÓN»).
+> Contexto: `~/Developer/growthops/docs/ecosistema/PROCESOS.md` (catálogo de procesos, sección «Piezas por construir») y `~/Developer/growthops/docs/ecosistema/DECISION-webmaster-wpo-seo-cro-2026-12.md` (sección «ESTADO DE LA CONVERSACIÓN»).
 
 ## El modelo: igual que Web Design Intelligence
 
@@ -24,7 +24,7 @@ Las cifras (rendimiento por página y día, posiciones e impresiones por página
   - `hype-keyword-validate`: Keyword Planner del gads-mcp + Search Console + variantes del español por país.
   - `hype-seo-gate`: un chequeo antes de publicar que falla si hay dos canonical, si `/en` aparece con y sin barra, o si el mismo contenido es indexable en dos lugares. Los tres casos ocurrieron en hy-pedigital.com el 2026-12-05/06.
   - SEO técnico (canonical, hreflang, sitemap, redirecciones) y de contenido.
-  - Material: `~/Developer/analisis-ecosistema/investigacion-seo-cro-skills-2026-12.md`.
+  - Material: `~/Developer/growthops/docs/ecosistema/investigaciones/investigacion-seo-cro-skills-2026-12.md`.
 - [ ] T-03 **Toolkit de CRO.** Dónde vive está por decidir (repo propio o junto a GrowthOps, que ya tiene experimentos, Clarity y GrowthBook). Incluye `hype-cro-audit` (auditoría basada en datos: GA4, Clarity, tac-gtm, heurística), `hype-low-traffic-tests` y `hype-form-analytics`. Material: la misma investigación de SEO y CRO.
 - [ ] T-04 Decidir cómo se distribuyen los toolkits, con el mismo criterio para los tres: por defecto, symlink de la skill como WDI; plugin si hace falta usarlo en otras cuentas o equipos.
 
