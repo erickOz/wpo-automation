@@ -11,7 +11,10 @@ Ver también `CRITERIOS-AUDITORIA.md` (raíz), sección «GTM y terceros», dond
 
 ## Criterios
 
-1. **Evaluar optimizar el contenedor de GTM.** Si hay peticiones a `gtag/js?id=`, no está optimizado. Quita peso y una petición; su efecto en el bloqueo **sigue como candidato** (C6): falta la tabla de bloqueo con GTM v8 frente a v9.
+1. **Evaluar optimizar el contenedor de GTM.** Si hay peticiones a `gtag/js?id=`, no está optimizado. *Pauta aprobada por el propietario, 2026-12-06 (C6).*
+   - **Qué se puede esperar:** quita peso y una petición, y algo de bloqueo; **no resuelve por sí solo el bloqueo en móvil**.
+   - **De qué caso nació:** hy-pedigital.com, v8 frente a v9 con un entorno de GTM, 9 cargas alternadas por versión (`hype-digital_web/docs/perf/2026-12-06-gtm-ab-tbt-v8-vs-v9.json`). Escritorio: bloqueo 21 → 0 ms. Móvil con CPU 4x: 620 → 566 ms (−54 ms, −9 %). Peso de Google: 333 → 208 kB.
+   - **Cuándo puede no aplicar:** contenedores con etiquetas que necesitan `gtag/js` aparte, o sitios donde el peso de Google es una parte menor del bloqueo.
 2. **Inventario por página:** ¿cada script hace falta en todas las páginas? (Turnstile, solo cuando el formulario entra en pantalla). ¿Puede disparar en «Window Loaded»?
 3. **No quites eventos de medición:** aplaza el `dataLayer.push` tras el siguiente pintado (`requestAnimationFrame` + `setTimeout`, o `scheduler.yield()`).
 4. **Diferir GTM entero tiene riesgos:**
