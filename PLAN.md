@@ -15,11 +15,7 @@ Las cifras (rendimiento por página y día, posiciones e impresiones por página
 
 ## Tareas
 
-- [ ] T-01 **Toolkit de WPO** a partir de este repo. Material de partida: `CRITERIOS-AUDITORIA.md`, `SKILLS-PROPIAS.md`, `investigacion-skills-wpo-2026-12.md` y `psi-fetcher.js`.
-  - Ordenar el conocimiento por perfil de producto (landing, e-commerce, corporativo, SaaS, interno), con lo que es crítico en cada uno.
-  - Escribir la skill que se activa sola, con su criterio de cuándo aplica y cuándo no.
-  - Conectar la medición con GrowthOps (que ya mide la velocidad de las landings con PageSpeed) en vez de duplicarla.
-  - Incluir el uso de `imgs-optimizer` para comprimir imágenes (caso Perfil Module).
+- [~] T-01 **Toolkit de WPO** — primera versión (2026-12-06): `references/`, `skills/wpo-orchestrator` (se activa sola según el producto y guarda en GrowthOps), `hype-perf-budget`, `hype-third-party-floor`, `hype-psi`, `hype-image-audit`, `hype-3d-tbt-budget`, 12 candidatos en `research/campo/hype-digital_web/` y primera medición real de hy-pedigital.com. Importar los JSON en GrowthOps: T-202 de GrowthOps. Lo que sigue: `handoff/PLAN.md`.
 - [~] T-02 **Toolkit de SEO: repo creado, primera versión (2026-12-06)** → [`erickOz/seo-intelligence`](https://github.com/erickOz/seo-intelligence) (privado; nombre provisional), en `~/Developer/seo-intelligence`. Hecho: `seo-orchestrator`, `hype-seo-gate` (con pruebas y primera corrida en hy-pedigital.com), `hype-keyword-validate`, `hype-indexing-check` y 12 aprendizajes candidatos. Falta: revisión del propietario de los candidatos, probar keyword-validate de punta a punta, `hype-geo-monitor`. Alcance original:
   - `hype-keyword-validate`: Keyword Planner del gads-mcp + Search Console + variantes del español por país.
   - `hype-seo-gate`: un chequeo antes de publicar que falla si hay dos canonical, si `/en` aparece con y sin barra, o si el mismo contenido es indexable en dos lugares. Los tres casos ocurrieron en hy-pedigital.com el 2026-12-05/06.

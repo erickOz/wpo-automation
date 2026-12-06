@@ -1,0 +1,11 @@
+{
+  "_nota": "Puntos de partida por tipo de producto. Son CANDIDATOS: se ajustan con evidencia de campo y con aprobación del propietario. TBT = tbt_ms aproximado con long tasks; lcp_ms y js_kb de laboratorio. Origen de la meta de landing: T-29 de hype-digital_web (propietario, 2026-12-04: ≤20 ms escritorio, ≤300 ms móvil 4x).",
+  "products": {
+    "landing":     { "critical": true,  "desktop": { "tbt_ms": 20,  "lcp_ms": 2000 }, "mobile4x": { "tbt_ms": 300, "lcp_ms": 2500, "js_kb": 450 } },
+    "ecommerce":   { "critical": true,  "desktop": { "tbt_ms": 50,  "lcp_ms": 2000 }, "mobile4x": { "tbt_ms": 300, "lcp_ms": 2500, "js_kb": 500 } },
+    "blog":        { "critical": true,  "desktop": { "tbt_ms": 50,  "lcp_ms": 2000 }, "mobile4x": { "tbt_ms": 300, "lcp_ms": 2500, "js_kb": 350 } },
+    "corporativo": { "critical": true,  "desktop": { "tbt_ms": 100, "lcp_ms": 2500 }, "mobile4x": { "tbt_ms": 400, "lcp_ms": 3000, "js_kb": 500 } },
+    "saas":        { "critical": false, "desktop": { "tbt_ms": 200, "lcp_ms": 3000 }, "mobile4x": { "tbt_ms": 800, "lcp_ms": 4000 } },
+    "interno":     { "critical": false, "desktop": { "tbt_ms": 300, "lcp_ms": 4000 }, "mobile4x": { "tbt_ms": 1200, "lcp_ms": 5000 } }
+  }
+}
