@@ -51,6 +51,24 @@ Lee `references/metodo-de-medicion.md`. Reglas que no se negocian:
 | Hay WebGL, 3D o muchas partículas animadas | `hype-3d-tbt-budget` |
 | Diagnóstico general de Core Web Vitals | Las skills genéricas ya instaladas: `core-web-vitals` y `performance`. No las dupliques: complétalas con estas |
 
+## Skills y herramientas de terceros (instaladas en este equipo)
+
+Úsalas en vez de rehacer su trabajo. El orquestador decide; ellas ejecutan.
+
+| Tarea | Usar | Nota |
+|---|---|---|
+| Ver qué bloquea, con trazas reales del navegador | **Chrome DevTools MCP** (`performance_start_trace` / `performance_stop_trace`, `performance_analyze_insight`, `emulate`, `lighthouse_audit`) | Configurado sin telemetría, sin CrUX y con perfil aislado |
+| Core Web Vitals (LCP, INP, CLS): diagnóstico y arreglos | `core-web-vitals` (Addy Osmani) | |
+| Rendimiento general basado en evidencia | `performance` (Addy Osmani) | |
+| Long tasks, prioridad de scripts e imágenes, APIs modernas | `modern-web-guidance` (Google Chrome) | Tiene telemetría anónima: `DISABLE_TELEMETRY=1` |
+| Sitio en **Astro** | `perf-astro` (tech-leads-club, vendorizada) | No instales sus dependencias sin aprobación del propietario |
+| Sitio en **React o Next.js** | `vercel-react-best-practices` | Parte es para App Router; revisa si aplica al Pages Router |
+| Animaciones que pierden frames | `animation-performance` | |
+| Auditar un sitio entero de un cliente nuevo | Unlighthouse con `npx unlighthouse --site <url>` | Solo laboratorio; no requiere instalación |
+| Auditoría de calidad web completa (rendimiento + a11y + SEO + buenas prácticas) | `web-quality-audit` | Paraguas para auditorías conjuntas |
+| Peso de etiquetas y terceros | `hype-third-party-floor` + `tac-gtm` (inventario del contenedor) | Cambios en GTM, solo por `tac plan`/`apply` con aprobación |
+| Datos de campo diarios | GrowthOps (PageSpeed ya se mide ahí) | No dupliques el monitoreo |
+
 ## 4. Aplica con criterio
 
 - Lee el `references/` del tema: `terceros-y-etiquetas.md`, `imagenes.md`, `fuentes.md`, `cdn-y-cache.md`, `movimiento-y-3d.md`.
