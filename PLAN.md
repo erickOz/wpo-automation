@@ -25,7 +25,7 @@ Las cifras (rendimiento por página y día, posiciones e impresiones por página
   - `hype-seo-gate`: un chequeo antes de publicar que falla si hay dos canonical, si `/en` aparece con y sin barra, o si el mismo contenido es indexable en dos lugares. Los tres casos ocurrieron en hy-pedigital.com el 2026-12-05/06.
   - SEO técnico (canonical, hreflang, sitemap, redirecciones) y de contenido.
   - Material: `~/Developer/growthops/docs/ecosistema/investigaciones/investigacion-seo-cro-skills-2026-12.md`.
-- [ ] T-03 **Toolkit de CRO.** Dónde vive está por decidir (repo propio o junto a GrowthOps, que ya tiene experimentos, Clarity y GrowthBook). Incluye `hype-cro-audit` (auditoría basada en datos: GA4, Clarity, tac-gtm, heurística), `hype-low-traffic-tests` y `hype-form-analytics`. Material: la misma investigación de SEO y CRO.
+- [~] T-03 **Toolkit de CRO: repo `cro-intelligence` creado, primera versión** (2026-12-06): https://github.com/erickOz/cro-intelligence. Referencias, orquestadora `cro-orchestrator` (symlink en `~/.claude/skills`), `hype-cro-audit`, `hype-low-traffic-tests` (calculadora con pruebas), `hype-form-analytics` y `hype-experiment-log`; los datos se guardan en GrowthOps (tarea T-203 en su plan). Falta el primer uso real (Perfil Module).
 - [ ] T-04 Decidir cómo se distribuyen los toolkits, con el mismo criterio para los tres: por defecto, symlink de la skill como WDI; plugin si hace falta usarlo en otras cuentas o equipos.
 
 ## Reglas del propietario que aplican
