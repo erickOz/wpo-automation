@@ -1,0 +1,34 @@
+# Plan: toolkits de WPO, SEO y CRO
+
+> Pedido del propietario (2026-12-06). **Prioridad 1 del ecosistema.** Se empieza en una sesión próxima; todavía no hay trabajo hecho.
+> Contexto: `~/Developer/analisis-ecosistema/PROCESOS.md` (catálogo de procesos, sección «Piezas por construir») y `~/Developer/analisis-ecosistema/DECISION-webmaster-wpo-seo-cro-2026-12.md` (sección «ESTADO DE LA CONVERSACIÓN»).
+
+## El modelo: igual que Web Design Intelligence
+
+Cada toolkit tiene tres piezas:
+
+1. **Un repo con el conocimiento:** reglas, patrones, criterios de auditoría con evidencia y fecha, y aprendizajes de campo por proyecto.
+2. **Una skill pequeña, enlazada al repo** (un symlink en `~/.claude/skills`, como `adaptive-design-orchestrator`), que **se activa sola cuando aplica según el tipo de producto**. Por ejemplo, el WPO es crítico en una landing y menor en un sistema interno.
+3. **Bitácoras de cada proyecto** que alimentan candidatos. Un candidato solo pasa a regla cuando el propietario lo aprueba.
+
+Las cifras (rendimiento por página y día, posiciones e impresiones por página y keyword, experimentos de CRO) se guardan en **GrowthOps**. El toolkit da el criterio; GrowthOps, la memoria.
+
+## Tareas
+
+- [ ] T-01 **Toolkit de WPO** a partir de este repo. Material de partida: `CRITERIOS-AUDITORIA.md`, `SKILLS-PROPIAS.md`, `investigacion-skills-wpo-2026-12.md` y `psi-fetcher.js`.
+  - Ordenar el conocimiento por perfil de producto (landing, e-commerce, corporativo, SaaS, interno), con lo que es crítico en cada uno.
+  - Escribir la skill que se activa sola, con su criterio de cuándo aplica y cuándo no.
+  - Conectar la medición con GrowthOps (que ya mide la velocidad de las landings con PageSpeed) en vez de duplicarla.
+  - Incluir el uso de `imgs-optimizer` para comprimir imágenes (caso Perfil Module).
+- [ ] T-02 **Toolkit de SEO.** Repo nuevo, con nombre por decidir. Incluye:
+  - `hype-keyword-validate`: Keyword Planner del gads-mcp + Search Console + variantes del español por país.
+  - `hype-seo-gate`: un chequeo antes de publicar que falla si hay dos canonical, si `/en` aparece con y sin barra, o si el mismo contenido es indexable en dos lugares. Los tres casos ocurrieron en hy-pedigital.com el 2026-12-05/06.
+  - SEO técnico (canonical, hreflang, sitemap, redirecciones) y de contenido.
+  - Material: `~/Developer/analisis-ecosistema/investigacion-seo-cro-skills-2026-12.md`.
+- [ ] T-03 **Toolkit de CRO.** Dónde vive está por decidir (repo propio o junto a GrowthOps, que ya tiene experimentos, Clarity y GrowthBook). Incluye `hype-cro-audit` (auditoría basada en datos: GA4, Clarity, tac-gtm, heurística), `hype-low-traffic-tests` y `hype-form-analytics`. Material: la misma investigación de SEO y CRO.
+- [ ] T-04 Decidir cómo se distribuyen los toolkits, con el mismo criterio para los tres: por defecto, symlink de la skill como WDI; plugin si hace falta usarlo en otras cuentas o equipos.
+
+## Reglas del propietario que aplican
+
+- Siempre dentro de las reglas de cada plataforma (por ejemplo, nunca la Indexing API de Google para artículos).
+- Publicar como código abierto solo piezas pequeñas y genéricas (skills sueltas); el resto es privado.
