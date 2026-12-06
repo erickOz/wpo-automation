@@ -33,7 +33,7 @@ Lectura:
 | C8 | **HTML estático de Next sin `Cache-Control` = DYNAMIC en hCDN**; la caché del panel no lo arregla | `x-hcdn-cache-status: DYNAMIC`; probado y revertido | 2026-12-04 |
 | C9 | **TTFB: ≥5 muestras y descartar la primera** | 0,95 s una vez, luego ~0,29 s estable | 2026-12-04 |
 | C10 | **Medir anchos de texto después de `document.fonts.ready`** | El terminal cortaba líneas medido con la fuente de respaldo | 2026-12-05 |
-| C11 | **Los terceros también rompen el SEO** | Canonical y description duplicados solo con Amplitude + Clarity juntos | 2026-12-06 |
+| C11 | **Los terceros también rompen el SEO** | Canonical y description duplicados solo con Amplitude + Clarity juntos. Causa real: se insertan delante del primer `<script>` del head, que era el JSON-LD dentro del bloque de `next-head-count`; arreglado moviendo el JSON-LD al body (`hype-digital_web@b093586`). Mismo caso que SEO C6 | 2026-12-06 |
 | C12 | **Gateway y `gtm.js` propio no son velocidad** | Cambian el origen, no la ejecución (Google, Analytics Mania) | 2026-12-05 |
 
 ## Siguiente
