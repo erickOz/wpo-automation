@@ -20,7 +20,7 @@ Las cifras (rendimiento por página y día, posiciones e impresiones por página
   - Escribir la skill que se activa sola, con su criterio de cuándo aplica y cuándo no.
   - Conectar la medición con GrowthOps (que ya mide la velocidad de las landings con PageSpeed) en vez de duplicarla.
   - Incluir el uso de `imgs-optimizer` para comprimir imágenes (caso Perfil Module).
-- [ ] T-02 **Toolkit de SEO.** Repo nuevo, con nombre por decidir. Incluye:
+- [~] T-02 **Toolkit de SEO: repo creado, primera versión (2026-12-06)** → [`erickOz/seo-intelligence`](https://github.com/erickOz/seo-intelligence) (privado; nombre provisional), en `~/Developer/seo-intelligence`. Hecho: `seo-orchestrator`, `hype-seo-gate` (con pruebas y primera corrida en hy-pedigital.com), `hype-keyword-validate`, `hype-indexing-check` y 12 aprendizajes candidatos. Falta: revisión del propietario de los candidatos, probar keyword-validate de punta a punta, `hype-geo-monitor`. Alcance original:
   - `hype-keyword-validate`: Keyword Planner del gads-mcp + Search Console + variantes del español por país.
   - `hype-seo-gate`: un chequeo antes de publicar que falla si hay dos canonical, si `/en` aparece con y sin barra, o si el mismo contenido es indexable en dos lugares. Los tres casos ocurrieron en hy-pedigital.com el 2026-12-05/06.
   - SEO técnico (canonical, hreflang, sitemap, redirecciones) y de contenido.
