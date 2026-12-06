@@ -5,7 +5,7 @@ license: Propietario (Hype Digital). Uso interno.
 compatibility: Node 20+ y Playwright. Para comprimir, ~/Developer/imgs-optimizer (Python, uv).
 metadata:
   repo: ~/Developer/wpo-automation
-  caso: Perfil Module (imágenes pesadísimas que hacían lenta la web; 2026-12)
+  caso: Perfil Modul (imágenes pesadísimas que hacían lenta la web; 2026-12)
 allowed-tools: Bash, Read
 ---
 

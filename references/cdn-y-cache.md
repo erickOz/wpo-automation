@@ -1,6 +1,13 @@
 # CDN y caché
 
-## El caso hy-pedigital.com (B-31)
+## Pauta de campo C8 · HTML de Next sin `Cache-Control` en hCDN
+
+- **Sugerencia:** en sitios Next servidos por el CDN de Hostinger (hCDN), revisar si el HTML trae `Cache-Control`. Si no, hCDN responde `DYNAMIC` y cada visita va al servidor; conviene fijarlo con `headers()` en `next.config.js` o con una regla en el CDN. La caché del panel de Hostinger no lo resolvió.
+- **Origen:** hy-pedigital.com, 2026-12-04 (B-31): `x-hcdn-cache-status: DYNAMIC`; la caché del panel se probó y se revirtió.
+- **Puede no aplicar:** páginas con contenido por usuario o muy cambiante, que no deben cachearse en el CDN, u otros hostings o CDN que cachean el HTML con su propia regla.
+- Aprobada como pauta por el propietario, 2026-12-06.
+
+## El caso hy-pedigital.com (B-31), en detalle
 
 - Next 14 (Pages Router, páginas estáticas, `next start`) **no envía `Cache-Control` en el HTML**. El CDN de Hostinger (hCDN) responde `x-hcdn-cache-status: DYNAMIC`: cada visita va al servidor.
 - Activar la caché del panel de Hostinger **no lo arregla** (probado y revertido, 2026-12-04).

@@ -12,4 +12,4 @@
 | [../CRITERIOS-AUDITORIA.md](../CRITERIOS-AUDITORIA.md) | Criterios aprendidos con su evidencia (histórico, se sigue usando) |
 | [../claude-project/](../claude-project/) | Material de WPO para WordPress (instrucciones, checklist, plugins, plantillas): base de una futura skill `hype-wpo-wordpress` |
 
-Una regla entra aquí solo cuando el propietario aprueba un candidato de `research/campo/*/APRENDIZAJES.md`.
+Una **pauta de campo** entra aquí solo cuando el propietario aprueba un candidato de `research/campo/*/APRENDIZAJES.md`. Es una sugerencia, no una regla rígida: lleva de qué caso nació, cuándo puede no aplicar y la fecha de aprobación. Quien trabaja decide con el contexto, el histórico y los datos de cada cliente.

@@ -17,6 +17,6 @@
 - [ ] T-01.7 Ejecutar `hype-psi` contra hy-pedigital.com con la clave del Llavero y añadir el campo (CrUX) a los aprendizajes.
 - [ ] T-01.8 Revisión del propietario de los 12 candidatos; los aprobados pasan a `references/`.
 - [ ] T-01.9 `hype-wpo-wordpress` a partir de `claude-project/00–07`.
-- [ ] T-01.10 Medir Perfil Module (antes/después de imágenes) con `hype-image-audit` + `hype-perf-budget`.
+- [ ] T-01.10 Medir Perfil Modul (antes/después de imágenes) con `hype-image-audit` + `hype-perf-budget`.
 - [ ] T-01.11 Decidir si el repo pasa a llamarse `wpo-intelligence`.
 - [ ] T-01.12 Publicar como código abierto las piezas pequeñas que el propietario elija (por ejemplo, el shim del worker 3D).

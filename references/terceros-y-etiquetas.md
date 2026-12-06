@@ -11,13 +11,20 @@ Ver también `CRITERIOS-AUDITORIA.md` (raíz), sección «GTM y terceros», dond
 
 ## Criterios
 
-1. **Optimiza el contenedor de GTM.** Si hay peticiones a `gtag/js?id=`, no está optimizado.
+1. **Evaluar optimizar el contenedor de GTM.** Si hay peticiones a `gtag/js?id=`, no está optimizado. Quita peso y una petición; su efecto en el bloqueo **sigue como candidato** (C6): falta la tabla de bloqueo con GTM v8 frente a v9.
 2. **Inventario por página:** ¿cada script hace falta en todas las páginas? (Turnstile, solo cuando el formulario entra en pantalla). ¿Puede disparar en «Window Loaded»?
 3. **No quites eventos de medición:** aplaza el `dataLayer.push` tras el siguiente pintado (`requestAnimationFrame` + `setTimeout`, o `scheduler.yield()`).
 4. **Diferir GTM entero tiene riesgos:**
    - Consent Mode necesita el `default` antes de cualquier medición.
    - El gclid y el primer clic (WhatsApp, formulario) no pueden perderse.
    - Criterio del propietario: perder datos de quien rebota en menos de 3 s es aceptable; perder conversiones, no.
-5. **Google tag gateway y `gtm.js` desde tu dominio o sGTM cambian el origen, no la ejecución.** Mejoran la señal, no el TBT ni el LCP. No los vendas como velocidad.
+5. **Google tag gateway y `gtm.js` desde tu dominio o sGTM cambian el origen, no la ejecución.** Mejoran la señal, no el TBT ni el LCP. Ver la pauta de campo C12.
 6. **Píxel + API de conversiones** con el mismo `event_id` mejora los datos, no la velocidad.
-7. **Los terceros también ensucian el SEO:** en hy-pedigital.com, el canonical y la description salían duplicados en el DOM solo cuando cargaban juntos Amplitude y Clarity (diagnóstico bloqueando hosts de a uno, 2026-12-06).
+7. **Los terceros también pueden ensuciar el SEO** (candidato C11, unido a SEO C6): ver la pauta en `seo-intelligence/skills/seo-orchestrator/references/tecnico.md`, «Rendering e hidratación». La causa real fue la posición del JSON-LD en el `<head>` de Next, no Amplitude ni Clarity en sí (`hype-digital_web@b093586`).
+
+## Pauta de campo C12 · Gateway y `gtm.js` propio no son velocidad
+
+- **Sugerencia:** no presentar Google tag gateway, servir `gtm.js` desde el dominio propio ni sGTM como mejoras de velocidad. Cambian el origen de las peticiones, no la ejecución en el navegador; su valor es la calidad de la señal.
+- **Origen:** hy-pedigital.com, 2026-12-05, al evaluar la pasarela de Google para la web y el blog; fuentes: documentación de Google y Analytics Mania.
+- **Puede no aplicar:** si sGTM permite quitar etiquetas del navegador (mover un píxel al servidor), ahí sí puede bajar el bloqueo; lo que cuenta es la medición antes y después.
+- Aprobada como pauta por el propietario, 2026-12-06.

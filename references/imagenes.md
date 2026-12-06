@@ -22,4 +22,4 @@ uv run img_optimizer_gui.py   # interfaz gráfica
 
 ## Caso
 
-Perfil Module (2026-12): imágenes pesadísimas hacían que la web cargara muy lento; se comprimieron con imgs-optimizer y mejoró. Falta medir el antes y el después con el mismo método: `hype-image-audit` + `hype-perf-budget`.
+Perfil Modul (2026-12): imágenes pesadísimas hacían que la web cargara muy lento; se comprimieron con imgs-optimizer y mejoró. Falta medir el antes y el después con el mismo método: `hype-image-audit` + `hype-perf-budget`.

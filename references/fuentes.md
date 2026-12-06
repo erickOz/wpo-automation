@@ -5,4 +5,10 @@
 - **Subconjuntos:** solo los caracteres que usas (latin, latin-ext para el español).
 - **`font-display: swap`** o `optional` según el caso; con `size-adjust` en la de respaldo para evitar CLS.
 - **Pocas familias y pesos.** Cada peso es un archivo.
-- **Medir con `document.fonts.ready`** antes de calcular anchos de texto (en hy-pedigital.com, el terminal se medía con la fuente de respaldo y cortaba líneas).
+
+## Pauta de campo C10 · Medir anchos de texto después de `document.fonts.ready`
+
+- **Sugerencia:** si el código mide el ancho de un texto (para decidir qué cabe, cortar líneas o animar), conviene esperar a `document.fonts.ready` antes de medir.
+- **Origen:** hy-pedigital.com, 2026-12-05: el terminal de la home se medía con la fuente de respaldo y cortaba líneas.
+- **Puede no aplicar:** textos que no se miden por JavaScript o sitios que solo usan fuentes del sistema.
+- Aprobada como pauta por el propietario, 2026-12-06.

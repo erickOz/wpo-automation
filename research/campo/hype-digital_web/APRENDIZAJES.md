@@ -1,6 +1,6 @@
 # Aprendizajes de campo — hype-digital_web (candidatos)
 
-**Estado de todo lo que sigue: candidato.** Nada pasa a `references/` sin la aprobación del propietario. Cada entrada lleva fecha, evidencia y origen.
+**Revisión del propietario (2026-12-06).** Cada candidato lleva su estado. Los aprobados pasan a `references/` como **pautas** (sugerencias con su origen y cuándo pueden no aplicar), no como reglas rígidas. Cada entrada conserva fecha, evidencia y origen.
 
 ## Primera medición del toolkit (2026-12-06)
 
@@ -21,20 +21,20 @@ Lectura:
 
 ## Candidatos
 
-| # | Candidato | Evidencia | Fecha |
-|---|---|---|---|
-| C1 | **Medir el piso** (página casi vacía) con y sin terceros antes de culpar al diseño | Página vacía: 448–480 ms con terceros, 0 sin ellos (T-29.1); hoy, legal 336 vs 63 ms | 2026-12-04 / 06 |
-| C2 | **3D en un Web Worker con OffscreenCanvas** + respaldo + póster | 803 → 0 ms móvil 4x, 318 → 0 ms escritorio, JS del hilo principal 330 → 184 kB (laboratorio, sin GTM) | 2026-12-04 |
-| C3 | **Más de ~20 partículas animadas van en canvas**, nunca CSS 3D por elemento | ~220 capas compuestas recargaban Safari en iOS; un canvas 2D lo resolvió; confirmado en un iPhone real | 2026-12-05 |
-| C4 | **La escena espera a que su caja tenga tamaño** y se recompone si cambia de forma | En un iPhone real la escena arrancó sin tamaño y eligió la composición de escritorio | 2026-12-06 |
-| C5 | **No animar `width` con `view()`**: `scaleX` en una capa interna | Saltos de layout en Safari | 2026-12-05 |
-| C6 | **Optimizar el contenedor de GTM** quita `gtag/js` | 329,3 kB / 2 peticiones → 208,4 kB / 1 (−37 %), misma home, sin despliegues entre medio | 2026-12-06 |
-| C7 | **Guardar la versión del sitio con cada medición** | La línea base de TBT de GTM se tomó sobre la home anterior y la comparación de la home dejó de valer | 2026-12-06 |
-| C8 | **HTML estático de Next sin `Cache-Control` = DYNAMIC en hCDN**; la caché del panel no lo arregla | `x-hcdn-cache-status: DYNAMIC`; probado y revertido | 2026-12-04 |
-| C9 | **TTFB: ≥5 muestras y descartar la primera** | 0,95 s una vez, luego ~0,29 s estable | 2026-12-04 |
-| C10 | **Medir anchos de texto después de `document.fonts.ready`** | El terminal cortaba líneas medido con la fuente de respaldo | 2026-12-05 |
-| C11 | **Los terceros también rompen el SEO** | Canonical y description duplicados solo con Amplitude + Clarity juntos. Causa real: se insertan delante del primer `<script>` del head, que era el JSON-LD dentro del bloque de `next-head-count`; arreglado moviendo el JSON-LD al body (`hype-digital_web@b093586`). Mismo caso que SEO C6 | 2026-12-06 |
-| C12 | **Gateway y `gtm.js` propio no son velocidad** | Cambian el origen, no la ejecución (Google, Analytics Mania) | 2026-12-05 |
+| # | Candidato | Evidencia | Fecha | Estado |
+|---|---|---|---|---|
+| C1 | **Medir el piso** (página casi vacía) con y sin terceros antes de culpar al diseño | Página vacía: 448–480 ms con terceros, 0 sin ellos (T-29.1); hoy, legal 336 vs 63 ms | 2026-12-04 / 06 | aprobado como pauta (2026-12-06) → `references/metodo-de-medicion.md` |
+| C2 | **3D en un Web Worker con OffscreenCanvas** + respaldo + póster | 803 → 0 ms móvil 4x, 318 → 0 ms escritorio, JS del hilo principal 330 → 184 kB (laboratorio, sin GTM) | 2026-12-04 | aprobado como pauta (2026-12-06) → `references/movimiento-y-3d.md` |
+| C3 | **Más de ~20 partículas animadas van en canvas**, nunca CSS 3D por elemento | ~220 capas compuestas recargaban Safari en iOS; un canvas 2D lo resolvió; confirmado en un iPhone real | 2026-12-05 | aprobado como pauta (2026-12-06) → `references/movimiento-y-3d.md` |
+| C4 | **La escena espera a que su caja tenga tamaño** y se recompone si cambia de forma | En un iPhone real la escena arrancó sin tamaño y eligió la composición de escritorio | 2026-12-06 | aprobado como pauta (2026-12-06) → `references/movimiento-y-3d.md` |
+| C5 | **No animar `width` con `view()`**: `scaleX` en una capa interna | Saltos de layout en Safari | 2026-12-05 | aprobado como pauta (2026-12-06) → `references/movimiento-y-3d.md` |
+| C6 | **Optimizar el contenedor de GTM** quita `gtag/js` | 329,3 kB / 2 peticiones → 208,4 kB / 1 (−37 %), misma home, sin despliegues entre medio | 2026-12-06 | sigue como candidato: falta la tabla de bloqueo con GTM v8 frente a v9 |
+| C7 | **Guardar la versión del sitio con cada medición** | La línea base de TBT de GTM se tomó sobre la home anterior y la comparación de la home dejó de valer | 2026-12-06 | aprobado como pauta (2026-12-06) → `references/metodo-de-medicion.md` |
+| C8 | **HTML estático de Next sin `Cache-Control` = DYNAMIC en hCDN**; la caché del panel no lo arregla | `x-hcdn-cache-status: DYNAMIC`; probado y revertido | 2026-12-04 | aprobado como pauta (2026-12-06) → `references/cdn-y-cache.md` |
+| C9 | **TTFB: ≥5 muestras y descartar la primera** | 0,95 s una vez, luego ~0,29 s estable | 2026-12-04 | aprobado como pauta (2026-12-06) → `references/metodo-de-medicion.md` |
+| C10 | **Medir anchos de texto después de `document.fonts.ready`** | El terminal cortaba líneas medido con la fuente de respaldo | 2026-12-05 | aprobado como pauta (2026-12-06) → `references/fuentes.md` |
+| C11 | **Los terceros también rompen el SEO** | Canonical y description duplicados solo con Amplitude + Clarity juntos. Causa real: se insertan delante del primer `<script>` del head, que era el JSON-LD dentro del bloque de `next-head-count`; arreglado moviendo el JSON-LD al body (`hype-digital_web@b093586`). Mismo caso que SEO C6 | 2026-12-06 | se une a SEO C6 (2026-12-06) → pauta en `seo-intelligence/skills/seo-orchestrator/references/tecnico.md`; aquí queda una línea en `references/terceros-y-etiquetas.md` |
+| C12 | **Gateway y `gtm.js` propio no son velocidad** | Cambian el origen, no la ejecución (Google, Analytics Mania) | 2026-12-05 | aprobado como pauta (2026-12-06) → `references/terceros-y-etiquetas.md` |
 
 ## Siguiente
 
