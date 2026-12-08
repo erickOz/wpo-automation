@@ -20,3 +20,7 @@
 - [ ] T-01.10 Medir Perfil Modul (antes/después de imágenes) con `hype-image-audit` + `hype-perf-budget`.
 - [ ] T-01.11 Decidir si el repo pasa a llamarse `wpo-intelligence`.
 - [ ] T-01.12 Publicar como código abierto las piezas pequeñas que el propietario elija (por ejemplo, el shim del worker 3D).
+
+## Ecosistema
+
+- [x] Nota del ecosistema v3 (pedido #1, 2026-12-08): `docs/ecosistema.md` (toolkit: qué hace, qué no hace y con quién habla, según el mapa v3 `growthops/docs/ecosistema/DIVISION-POR-REPO.md`) y sección «Ecosistema (Hype Stack)» en `AGENTS.md` con la línea de revisar el mapa §2-3 y abrir un `pedido` si el dueño es otro repositorio. Verificación: E0, coincide con la fila de wpo-automation en el mapa.

@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-08 — Nota del ecosistema v3, pedido #1 (completa) — Claude Code / Opus 5.5
+
+- **Hecho:** `docs/ecosistema.md` (toolkit: qué hace, qué no hace y con quién habla, según el mapa v3 `growthops/docs/ecosistema/DIVISION-POR-REPO.md`) y sección «Ecosistema (Hype Stack)» en `AGENTS.md` con la línea de revisar el mapa §2-3 y abrir un `pedido` si el dueño es otro repositorio.
+- **Decisiones:** no había nota previa ni mención a «tres islas». Solo documentación, rama `docs/nota-ecosistema-v3` con pull request.
+- **Verificación:** E0, la nota coincide con la fila de wpo-automation en el mapa v3 (§1, §2 y §3: criterio aquí, resultados y vigilancia en GrowthOps).
+
+---
+
 ## 2026-12-06 — T-01 primera versión del toolkit de WPO (completa) — Claude Code / Opus 5.5
 
 - **Hecho:** `references/` (8 archivos), `skills/wpo-orchestrator`, `skills/hype-perf-budget` (script generalizado desde `hype-digital_web/scripts/perf-budget.mjs`, `budgets.json` por producto, pruebas), `skills/hype-third-party-floor`, `skills/hype-psi` (corrige los fallos de `psi-fetcher.js`, pruebas), `skills/hype-image-audit` (pruebas; comando real de imgs-optimizer), `skills/hype-3d-tbt-budget`, `research/campo/hype-digital_web/APRENDIZAJES.md` (12 candidatos + primera medición), README, AGENTS, CLAUDE, `handoff/`. Symlink `~/.claude/skills/wpo-orchestrator`. Tarea T-202 en GrowthOps (PR #295) para importar los JSON del toolkit.
