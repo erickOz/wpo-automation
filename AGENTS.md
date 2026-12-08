@@ -6,6 +6,12 @@ Doctrina para cualquier agente que trabaje en este repo o use sus skills.
 
 El toolkit de rendimiento web de Hype Digital Studio: conocimiento (`references/`), skills (`skills/`) y aprendizajes de campo (`research/campo/`). Ver `README.md`.
 
+## Ecosistema (Hype Stack)
+
+Este repo es un **toolkit** de Hype Stack. Qué hace, qué no hace y con quién habla: [`docs/ecosistema.md`](docs/ecosistema.md).
+
+Antes de crear una tarea, revisa `growthops/docs/ecosistema/DIVISION-POR-REPO.md` §2-3. Si el dueño es otro repositorio, abre un `pedido`.
+
 ## Reglas
 
 1. **Mide antes de opinar y con el mismo método antes y después.** Guarda la versión del sitio (commit o fecha de despliegue) con cada medición.
@@ -36,3 +42,4 @@ Lee `handoff/PLAN.md` y las últimas entradas de `handoff/PROGRESS.md` al empeza
 | `skills/wpo-orchestrator/SKILL.md` | Punto de entrada |
 | `CRITERIOS-AUDITORIA.md` | Criterios con evidencia |
 | `PLAN.md` | Hoja de ruta de los toolkits |
+| `docs/ecosistema.md` | Papel de este repo en Hype Stack (mapa v3) |
