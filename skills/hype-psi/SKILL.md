@@ -31,6 +31,18 @@ node ~/Developer/wpo-automation/skills/hype-psi/scripts/psi.mjs \
 - Acepta los IDs de auditoría nuevos («insights» de Lighthouse 13) y los antiguos.
 - URLs por parámetro, no fijas en el código.
 
+## Si PageSpeed falla
+
+PageSpeed devuelve 502 o tarda más de 4 minutos en algunas corridas de páginas pesadas (homes de e-commerce de 16 a 30 MB). El script:
+
+1. **Reintenta cada corrida** hasta 5 veces (`--retries N`), esperando más entre intentos, y guarda las que salieron bien.
+2. **Si una URL no obtiene ninguna corrida**, la mide con **Lighthouse local**, en la misma versión que usa PageSpeed (`LIGHTHOUSE_VERSION` en `psi-lib.mjs`), y la marca `source: "lighthouse-local"`. Se desactiva con `--no-fallback`.
+3. Con `--local`, toda la serie se mide en local, para un antes y después cuando PageSpeed no responde para ese sitio.
+
+**Nunca mezcles fuentes:** una cifra de PageSpeed no se compara con una local. Cada serie de antes y después usa una sola fuente. Lighthouse local no trae datos de campo (CrUX).
+
+**Cómo no ensucia los datos del sitio:** las etiquetas cargan y se ejecutan, porque su costo es parte de lo que se mide. Solo se cortan los envíos (lista `BEACONS`: GA4, Ads, Floodlight, Meta, TikTok, Clarity, Bing, HubSpot, Yandex/Yango, New Relic, Adobe Commerce). `www.facebook.com` y `*.fls.doubleclick.net` se vuelven irresolubles, porque envían desde iframes que el bloqueo por URL no alcanza. No se usa `?gtm_debug`: activa el modo de depuración de GTM y las etiquetas no se disparan. Si un sitio usa otra herramienta de medición, agrégala a `BEACONS` y comprueba en la lista de solicitudes de una corrida que ningún envío reciba respuesta.
+
 ## Cómo leerlo
 
 - **Campo manda sobre laboratorio** para decir «los usuarios viven esto». El laboratorio sirve para encontrar la causa.
@@ -42,4 +54,4 @@ Guarda en GrowthOps como dice el orquestador. Para la serie diaria de una URL ar
 
 ## Pruebas
 
-`node --test skills/hype-psi/tests/` (extracción y mediana con una respuesta sintética).
+`node --test skills/hype-psi/tests/*.mjs` (extracción, mediana y bloqueo de envíos del respaldo local).

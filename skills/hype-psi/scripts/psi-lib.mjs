@@ -52,3 +52,44 @@ export function summarize(results) {
   for (const k of Object.keys(last.lab)) lab[k] = median(results.map(r => r.lab[k]));
   return { ...last, runs: results.length, score: median(results.map(r => r.score)), lab };
 }
+
+/** Version of Lighthouse that PageSpeed Insights ran in Dec 2026. The local fallback pins it so both sources use the same engine. */
+export const LIGHTHOUSE_VERSION = '13.8.0';
+
+/**
+ * Data beacons cut in the local fallback. Tag scripts (gtm.js, gtag, fbevents.js, TikTok…) still download and run, so
+ * their cost stays in the measurement; only the hits that would record a fake visit or conversion are blocked.
+ */
+export const BEACONS = [
+  // Google: GA4, Ads, Floodlight, conversion linker
+  '*/g/collect*', '*google-analytics.com/collect*', '*analytics.google.com/*collect*',
+  '*googleadservices.com/pagead/conversion*', '*google.com/pagead/1p-conversion*', '*google.com/pagead/1p-user-list*',
+  '*googleads.g.doubleclick.net/pagead/viewthroughconversion*', '*/ccm/collect*', '*/ccm/s/collect*',
+  '*doubleclick.net/activity*', '*td.doubleclick.net*',
+  // Ad and analytics pixels
+  '*facebook.com/tr*', '*analytics.tiktok.com/api/*', '*clarity.ms/collect*', '*bat.bing.com/action*',
+  '*track.hubspot.com/__pt*', '*mc.yango.com/watch*', '*mc.yandex.ru/watch*', '*mc.yandex.com/watch*',
+  // Real-user monitoring and storefront events that would count the test as a visit
+  '*bam.nr-data.net/*', '*commerce.adobedc.net/collector*',
+];
+
+/** Hosts that only receive beacons and are reached from iframes; the local run can't connect to them at all. */
+export const UNRESOLVABLE = ['www.facebook.com', '*.fls.doubleclick.net'];
+
+/** CLI arguments for one local Lighthouse run (performance only, same presets as PageSpeed). */
+// No gtm_debug marker here: with ?gtm_debug GTM loads its debug bootstrap and fires no tags, so the tagging cost would
+// vanish from the measurement (seen on lacuracao.pe, 17-dic-2026). Blocking the beacons is what keeps the data clean.
+export function lighthouseArgs(url, strategy, outPath) {
+  return [
+    '--yes', `lighthouse@${LIGHTHOUSE_VERSION}`, url,
+    '--only-categories=performance', '--output=json', `--output-path=${outPath}`, '--quiet',
+    // Default is 45 s; heavy e-commerce homes (16-30 MB) hit it and Lighthouse warns the run may be incomplete.
+    '--max-wait-for-load=90000',
+    // Cross-origin iframes (Floodlight activityi, Meta's POST to /tr) escape --blocked-url-patterns even without site
+    // isolation (17-dic-2026), so their beacon-only hosts are made unresolvable instead. Tag scripts come from other hosts
+    // (connect.facebook.net, googletagmanager.com) and still load.
+    `--chrome-flags=--headless=new --host-resolver-rules="${UNRESOLVABLE.map(h => `MAP ${h} ~NOTFOUND`).join(', ')}"`,
+    ...(strategy === 'desktop' ? ['--preset=desktop'] : []),
+    ...BEACONS.map(p => `--blocked-url-patterns=${p}`),
+  ];
+}
